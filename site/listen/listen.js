@@ -108,7 +108,7 @@
         3: { c: '#8fa3ad', label: 'an instrument artifact', stamp: 'instrument artifact', sub: 'a coarse-channel spike or edge',
             plain: 'It sits exactly where the receiver’s own filterbank makes a spike or an edge. The instrument made it, not the sky.' },
         4: { c: '#cfa42c', label: 'inside a human transmitter band', stamp: 'human band', sub: 'GPS, Iridium, Wi-Fi and kin',
-            plain: 'It falls inside a band that human transmitters use, read from the frozen ladder. It is far likelier to be one of ours.' },
+            plain: 'It falls inside a band that human transmitters use, read from the ladder’s list of those bands. It is far likelier to be one of ours.' },
         5: { c: '#a88bc9', label: 'also seen around another star', stamp: 'at another star', sub: 'the same carrier somewhere else',
             plain: 'The same frequency and drift turned up around a different star on another date. One source can’t sit beside two stars at once; local interference can.' },
     };
@@ -586,7 +586,7 @@
             sv('rect', { x: X(a), y: 100, width: X(c) - X(a), height: BASE - 100 + 14, fill: 'url(#hatch)', opacity: 0.95 }, svg);
             sv('text', { x: (X(a) + X(c)) / 2, y: 113, fill: '#8aa3b5', 'font-size': 10.5, 'text-anchor': 'middle', text: 'notch: no data' }, svg);
         }
-        // rung 4's human-transmitter bands, from the frozen ladder
+        // rung 4's human-transmitter bands, from the ladder (not frozen yet)
         const labelEnds = []; // stack band labels only where they would collide
         STARS.bands.slice().sort((p, q) => p[1] - q[1]).forEach(([k, a, c]) => {
             const w = Math.max(3, X(c) - X(a)), mid = X(a) + w / 2, name = bandName(k), half = name.length * 3.3;
