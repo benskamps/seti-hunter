@@ -1,7 +1,7 @@
 """
 SETI Rolling-Buffer Survey & Observatory Dashboard Generator
 ============================================================
-Streams Breakthrough Listen cadences to E:\\seti_staging\\raw, runs the 5-axis
+Streams Breakthrough Listen cadences to <staging>/raw (survey/paths.py), runs the 5-axis
 Weirdness & ON/OFF Veto Engine across millions of channels on the first ON/OFF pair,
 then tests every candidate across the target's full ON/OFF cadence (cadence_check.py),
 renders side-by-side ON vs OFF waterfall spectrograms, purges the raw files to keep
@@ -34,8 +34,11 @@ from weirdness_engine import (
     run_synthetic_verification_benchmark,
 )
 
-STAGING_RAW_DIR = r"E:\seti_staging\raw"
-RESULTS_DIR = r"E:\seti_staging\results"
+from survey.paths import RAW_DIR as _RAW_DIR, RESULTS_DIR as _RESULTS_DIR  # noqa: E402
+
+# E:\seti_staging on Windows, ~/.local/share/seti-hunter elsewhere; SETI_STAGING overrides.
+STAGING_RAW_DIR = str(_RAW_DIR)
+RESULTS_DIR = str(_RESULTS_DIR)
 PLOTS_DIR = os.path.join(RESULTS_DIR, "plots")
 
 
@@ -46,7 +49,7 @@ def ensure_dirs():
 
 
 def download_file_streaming(url: str, dest_dir: str, timeout: int = 120) -> str:
-    """Streams a file from the Breakthrough Listen archive to E:\\seti_staging\\raw."""
+    """Streams a file from the Breakthrough Listen archive to STAGING_RAW_DIR."""
     fname = url.split("/")[-1]
     dest_path = os.path.join(dest_dir, fname)
     if os.path.exists(dest_path) and os.path.getsize(dest_path) > 1024 * 100:
@@ -278,7 +281,7 @@ def run_stage1_survey(keep_raw: bool = False, top_k_per_cadence: int = 5):
                 for p in scan_paths:
                     if p and os.path.exists(p):
                         os.remove(p)
-                        print(f"  [PURGED RAW] {os.path.basename(p)} removed from E:\\seti_staging\\raw")
+                        print(f"  [PURGED RAW] {os.path.basename(p)} removed from {STAGING_RAW_DIR}")
 
     full_report = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

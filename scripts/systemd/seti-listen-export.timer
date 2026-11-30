@@ -1,0 +1,12 @@
+# Fires at 06:00 UTC so a day's figures are on main before the site's mirror-pull (07:17 UTC).
+# Shipped DISABLED (see the .service header).
+[Unit]
+Description=seti-hunter: daily /listen/ figures export, 06:00 UTC
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
