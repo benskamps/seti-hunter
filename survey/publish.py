@@ -4,7 +4,7 @@ The runner calls maybe_publish() after each cadence. It publishes at most once
 per `min_interval_s` (the last successful publish time lives in the `events`
 table), and it never raises: any failure is written to `events` as
 `publish_failed` and the survey keeps running. The gist id is read from
-E:\\seti_staging\\state\\gist_id.txt; creating the gist is Ben's call (Task B7).
+<staging>/state/gist_id.txt (survey/paths.py); creating the gist is Ben's call (Task B7).
 
     python -m survey.publish            # publish now if the interval allows
     python -m survey.publish --force    # publish now regardless
@@ -19,10 +19,11 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from survey.paths import STATE_DIR
 from survey.snapshot import build_snapshot, serialize
 
-GIST_ID_FILE = Path(r"E:\seti_staging\state\gist_id.txt")
-DEFAULT_DB = Path(r"E:\seti_staging\state\survey.sqlite")
+GIST_ID_FILE = STATE_DIR / "gist_id.txt"
+DEFAULT_DB = STATE_DIR / "survey.sqlite"
 GH_TIMEOUT_S = 120
 GIST_ID = re.compile(r"^[0-9a-f]{20,40}$")
 

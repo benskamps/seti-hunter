@@ -1,0 +1,19 @@
+# Daily /listen/ figures export (Linux twin of the Task Scheduler job in Plan B, B7 step 2).
+# Shipped DISABLED. Enable only on Ben's go-live OK, after Plan A's runner is writing
+# <staging>/state/survey.sqlite:
+#   install -Dm644 scripts/systemd/seti-listen-export.{service,timer} -t ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now seti-listen-export.timer
+# Point ExecStart at a dedicated clone nobody works in if you have one; the script refuses
+# to run off main or with an IN-USE.md present, and refuses to push non-site/listen commits.
+[Unit]
+Description=seti-hunter: daily /listen/ figures export (commit + guarded push)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/projects/seti-hunter/scripts/daily_export.sh
+Nice=10
+MemoryMax=2G
+CPUQuota=100%
+TimeoutStartSec=30min

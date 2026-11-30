@@ -43,13 +43,14 @@ sys.path.insert(0, str(ROOT / "tests" / "fixtures"))
 
 from make_fixture_db import SCHEMA  # noqa: E402  (the one copy of Plan A Task 7's schema)
 from survey.figures_export import export  # noqa: E402
+from survey.paths import REGRESSION_DIR, STATE_DIR  # noqa: E402
 from survey.snapshot import build_snapshot, load_sample_names, serialize  # noqa: E402
 from targets_catalog import STAGE1_CADENCES  # noqa: E402
 
 DEFAULT_PILOT = ROOT / "data" / "pilot_expected.json"
-DEFAULT_FIGURES = Path(r"E:\seti_staging\regression\figures")
-DEFAULT_CACHE = Path(r"E:\seti_staging\regression\cache")
-DEFAULT_WEIRD_DB = Path(r"E:\seti_staging\state\regression.sqlite")
+DEFAULT_FIGURES = REGRESSION_DIR / "figures"
+DEFAULT_CACHE = REGRESSION_DIR / "cache"
+DEFAULT_WEIRD_DB = STATE_DIR / "regression.sqlite"
 DEMO_MAX_FIGURES = 120  # the Wall pages 36 at a time; the live run's cap is 400
 
 SHORT = {

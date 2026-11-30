@@ -31,6 +31,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from survey.paths import RESULTS_DIR, STATE_DIR
 from survey.snapshot import settled_stars
 
 FULL_MAX_BYTES = 120 * 1024
@@ -40,8 +41,8 @@ TILE_SIZE = (300, 232)
 # (figsize 13.5x4.2 in at 120 dpi), as cropped in the approved Wall mockup.
 FIGURE_SIZE = (1620, 504)
 ON_CROP = (97, 82, 540, 424)
-DEFAULT_SRC = Path(r"E:\seti_staging\results\figures")
-DEFAULT_DB = Path(r"E:\seti_staging\state\survey.sqlite")
+DEFAULT_SRC = RESULTS_DIR / "figures"
+DEFAULT_DB = STATE_DIR / "survey.sqlite"
 
 MAX_FIGURES = 400  # Wall entries with images: ~26 MB of webp at the cap
 # A figure's ON cutout spans ~0.73 MHz. No image is published for a signal within this many MHz
