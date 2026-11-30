@@ -35,7 +35,7 @@
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": "seti-hunter: a public survey of Breakthrough Listen's Green Bank sample",
-        "description": "Every star in Price et al. 2020's Green Bank sample, re-searched for non-narrowband signal shapes. Every flagged signal is published with the rung of a frozen five-rung rejection ladder that eliminated it.",
+        "description": "Every star in Price et al. 2020's Green Bank sample, re-searched for non-narrowband signal shapes. Every flagged signal is published with the rung of a five-rung rejection ladder that eliminated it. The ladder is not frozen yet.",
         "url": "https://www.brokenbranch.dev/listen/",
         "creator": {"@type": "Person", "@id": "https://www.brokenbranch.dev/#person", "name": "Ben Schippers"},
         "isBasedOn": ["https://seti.berkeley.edu/opendata", "https://arxiv.org/abs/1906.07750"],
@@ -127,7 +127,7 @@
                     <li><span class="rung r5">5</span><span>Also seen around <b>another star</b></span></li>
                     <li class="ladder-pass"><span class="rung rp">&#10003;</span><span>Passes all five &rarr; <b>private review</b></span></li>
                 </ol>
-                <p>Every flagged signal goes down the same rungs, frozen before the run. The page records the first rung that eliminated it.</p>
+                <p>Every flagged signal goes down the same rungs. The rungs will be frozen before the full survey runs; the pilot shown here ran on a ladder that was still being tuned. The page records the first rung that eliminated it.</p>
             </article>
         </div>
     </section>
@@ -178,7 +178,7 @@
         <header class="sec-head">
             <p class="sec-num">04</p>
             <h2 id="h-band">The band we&rsquo;re listening in</h2>
-            <p class="blurb">1.1 to 2.8 GHz. Amber bands are human transmitters, read from the frozen ladder that rung 4 uses. Hatched bands are receiver filters that record nothing; blue is nature&rsquo;s quiet zone, the water hole. Pins are eliminated signals, coloured by the rung that eliminated them.</p>
+            <p class="blurb">1.1 to 2.8 GHz. Amber bands are human transmitters, read from the ladder that rung 4 uses (not frozen yet). Hatched bands are receiver filters that record nothing; blue is nature&rsquo;s quiet zone, the water hole. Pins are eliminated signals, coloured by the rung that eliminated them.</p>
         </header>
         <div class="glass">
             <div class="glass-top"><span class="badge" data-slot="badge">&hellip;</span><span class="glass-hint">swipe the band &rarr;</span></div>
@@ -320,7 +320,7 @@
         </div>
         <div>
             <p class="l">code</p>
-            <p>Every number on this page comes from the open code at <a href="https://github.com/benskamps/seti-hunter">github.com/benskamps/seti-hunter</a>. Regenerate the page&rsquo;s baked data with <code>python scripts/bake_stars.py</code> and <code>python scripts/make_demo.py</code>.</p>
+            <p>The star list and the page&rsquo;s baked data are built by the open code at <a href="https://github.com/benskamps/seti-hunter">github.com/benskamps/seti-hunter</a>: regenerate them with <code>python scripts/bake_stars.py</code> and <code>python scripts/make_demo.py</code>. The rejection ladder and the pilot run behind the demo eliminations are on a branch that is not public yet.</p>
         </div>
         <div>
             <p class="l">by</p>
