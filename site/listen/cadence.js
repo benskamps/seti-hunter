@@ -7,6 +7,8 @@
    Two things are planted in it:
      the hum     interference, a steady line in every scan wherever we point
      the tone    a drifting line that is only there while the dish is ON
+     the blip    a still flash, about a minute long, in one ON scan only
+   And the plate carries a simulated transmitter band, for rung 4.
    Nothing about the real survey is in here: no star, no frequency, no date.
    The rungs below are run on these numbers at run time, the same way for both
    lines: sum the power along the line's drift path in each scan, subtract the
@@ -24,6 +26,9 @@ var Cadence = (function () {
     var HUM_CH = 30;       // where the interference sits
     var KEEP_OFF = 10;     // a planted tone keeps this many channels clear of the hum
     var ON = [true, false, true, false, true, false];
+    var COARSE = 32;       // channels per coarse channel: their edges are where the receiver makes spikes
+    var BAND = { lo: 106, hi: 122 };   // a simulated human-transmitter band (rung 4); not a real one
+    var BLIP_SCAN = 2, BLIP_R0 = 10, BLIP_R1 = 22;   // the blip: second ON scan, rows 10 to 21 of it
 
     function rng(seed) {   // mulberry32: every cadence is reproducible from its seed
         var a = seed >>> 0;
@@ -52,6 +57,8 @@ var Cadence = (function () {
         var ch0 = clampPlant(plant && Number.isFinite(plant.ch0) ? plant.ch0 : 82, drift);
         var tone = { name: 'tone', ch0: ch0, drift: drift, amp: 3.4, onOnly: true };
         var hum = { name: 'hum', ch0: HUM_CH, drift: 0, amp: 3.0, onOnly: false };
+        var blip = { name: 'blip', ch0: placeBlip(ch0, drift), drift: 0, amp: 7.5, onOnly: true };
+        var b0 = BLIP_SCAN * RS + BLIP_R0, b1 = BLIP_SCAN * RS + BLIP_R1;
         var flick = rng(seed ^ 0x9E3779B9);
         for (var row = 0; row < ROWS; row++) {
             var on = ON[(row / RS) | 0];
@@ -60,10 +67,22 @@ var Cadence = (function () {
                 var p = -Math.log(1 - r());                  // exponential noise, mean 1
                 p += hAmp * prof(c - hum.ch0);
                 if (on) p += tone.amp * prof(c - (tone.ch0 + tone.drift * row));
+                if (row >= b0 && row < b1) p += blip.amp * prof(c - blip.ch0);
                 P[row * NF + c] = p;
             }
         }
-        return { seed: seed, P: P, tone: tone, hum: hum };
+        return { seed: seed, P: P, tone: tone, hum: hum, blip: blip };
+    }
+    // the blip goes where it is farthest from both the hum and the tone's whole path, off the coarse edges
+    function placeBlip(ch0, drift) {
+        var best = 64, bestD = -1, end = ch0 + drift * ROWS, lo = Math.min(ch0, end), hi = Math.max(ch0, end);
+        for (var c = 8; c <= NF - 8; c++) {
+            if (Math.abs(c % COARSE) < 4 || COARSE - (c % COARSE) < 4) continue;
+            var dt = c < lo ? lo - c : c > hi ? c - hi : 0;
+            var d = Math.min(dt, Math.abs(c - HUM_CH));
+            if (d > bestD) { bestD = d; best = c; }
+        }
+        return best;
     }
     function prof(d) { return Math.exp(-0.5 * (d / 0.8) * (d / 0.8)); }   // a line ~2 channels wide
 
@@ -75,9 +94,9 @@ var Cadence = (function () {
         // that scan's own floor and scatter, from every pixel well away from both lines
         var fs = 0, fs2 = 0, fn = 0;
         for (var row = r0; row < r0 + RS; row++) {
-            var a = pathCh(cad.tone, row), b = pathCh(cad.hum, row);
+            var a = pathCh(cad.tone, row), b = pathCh(cad.hum, row), bl = cad.blip ? cad.blip.ch0 : -99;
             for (var c = 0; c < NF; c++) {
-                if (Math.abs(c - a) < 4 || Math.abs(c - b) < 4) continue;
+                if (Math.abs(c - a) < 4 || Math.abs(c - b) < 4 || Math.abs(c - bl) < 4) continue;
                 var v = P[row * NF + c]; fs += v; fs2 += v * v; fn++;
             }
         }
@@ -100,7 +119,27 @@ var Cadence = (function () {
         return { snr: s, inOn: inOn, inOff: inOff, rung: rung, passes: rung === 0 };
     }
 
+    // rungs 3 and 4, simulated, for a line that passed 1 and 2:
+    //   3  an instrument artifact: a line that sits still on a coarse-channel edge
+    //   4  inside the transmitter band for at least half its rows
+    // rung 5 needs a second star's cadence, which this stage does not have.
+    function onEdge(ch) { var m = ((ch % COARSE) + COARSE) % COARSE; return Math.min(m, COARSE - m) < 1.5; }
+    function further(track) {
+        var edge = 0, band = 0;
+        for (var row = 0; row < ROWS; row++) {
+            var ch = pathCh(track, row);
+            if (onEdge(ch)) edge++;
+            if (ch >= BAND.lo && ch <= BAND.hi) band++;
+        }
+        var still = Math.abs(track.drift) < 0.01;
+        return { artifact: still && edge >= ROWS / 2, inBand: band >= ROWS / 2, bandShare: band / ROWS };
+    }
+    // the first rung that throws a line out, 0 if it gets through rungs 1 to 4
+    function firstRung(j, f) { return j.rung ? j.rung : f.artifact ? 3 : f.inBand ? 4 : 0; }
+
     return { NF: NF, RS: RS, SCANS: SCANS, ROWS: ROWS, THRESH: THRESH, ON: ON, HUM_CH: HUM_CH,
-             rng: rng, make: make, snr: snr, judge: judge, pathCh: pathCh, clampPlant: clampPlant };
+             COARSE: COARSE, BAND: BAND, BLIP_SCAN: BLIP_SCAN, BLIP_R0: BLIP_R0, BLIP_R1: BLIP_R1,
+             rng: rng, make: make, snr: snr, judge: judge, further: further, firstRung: firstRung,
+             pathCh: pathCh, clampPlant: clampPlant, placeBlip: placeBlip };
 })();
 if (typeof module !== 'undefined') module.exports = Cadence;
