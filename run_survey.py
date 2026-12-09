@@ -48,7 +48,20 @@ def ensure_dirs():
     os.makedirs(PLOTS_DIR, exist_ok=True)
 
 
-def download_file_streaming(url: str, dest_dir: str, timeout: int = 120) -> str:
+def download_file_streaming(url: str, dest_dir: str, timeout: int = 120, tries: int = 5) -> str:
+    """Streams a file to STAGING_RAW_DIR, retrying network errors (DNS blips) with backoff."""
+    for attempt in range(1, tries + 1):
+        try:
+            return _download_once(url, dest_dir, timeout)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if attempt == tries:
+                raise
+            wait = 15 * 2 ** (attempt - 1)
+            print(f"  [RETRY {attempt}/{tries - 1}] {type(e).__name__}; waiting {wait}s")
+            time.sleep(wait)
+
+
+def _download_once(url: str, dest_dir: str, timeout: int = 120) -> str:
     """Streams a file from the Breakthrough Listen archive to STAGING_RAW_DIR."""
     fname = url.split("/")[-1]
     dest_path = os.path.join(dest_dir, fname)
@@ -182,7 +195,8 @@ def render_candidate_plot(
     return plot_path, b64
 
 
-def run_stage1_survey(keep_raw: bool = False, top_k_per_cadence: int = 5):
+def run_stage1_survey(keep_raw: bool = False, top_k_per_cadence: int = 5,
+                      cadences=None, report_name: str = "survey_report.json"):
     ensure_dirs()
     print("=================================================================")
     print(" STEP 0: Running Synthetic Ground-Truth Verification Benchmark")
@@ -211,7 +225,7 @@ def run_stage1_survey(keep_raw: bool = False, top_k_per_cadence: int = 5):
         print("  [WARNING] A synthetic benchmark FAILED; every PASSES verdict below is withheld (UNTESTED).")
 
     cadence_reports = []
-    for cad in STAGE1_CADENCES:
+    for cad in (cadences if cadences is not None else STAGE1_CADENCES):
         cid = cad["cadence_id"]
         name = cad["name"]
         print("\n=================================================================")
@@ -292,10 +306,11 @@ def run_stage1_survey(keep_raw: bool = False, top_k_per_cadence: int = 5):
 
     json_report = json.loads(json.dumps(full_report))
 
-    json_path = os.path.join(RESULTS_DIR, "survey_report.json")
+    json_path = os.path.join(RESULTS_DIR, report_name)
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(json_report, f, indent=2)
-    shutil.copy2(json_path, os.path.join(os.path.dirname(__file__), "survey_report.json"))
+    if report_name == "survey_report.json":  # only the built-in pilot refreshes the repo's copy
+        shutil.copy2(json_path, os.path.join(os.path.dirname(__file__), "survey_report.json"))
 
     print(f"\n[COMPLETE] Survey report saved to {json_path}")
 
@@ -304,5 +319,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run SETI Weirdness Rolling-Buffer Survey")
     parser.add_argument("--keep-raw", action="store_true", help="Do not delete raw .h5/.fil files after scoring")
     parser.add_argument("--top-k", type=int, default=4, help="Top candidates to extract per target cadence")
+    parser.add_argument("--catalog", help="JSON list of cadences (STAGE1_CADENCES shape) instead of the built-in six")
+    parser.add_argument("--report-name", default="survey_report.json", help="Report file name under results/")
     args = parser.parse_args()
-    run_stage1_survey(keep_raw=args.keep_raw, top_k_per_cadence=args.top_k)
+    cads = json.load(open(args.catalog)) if args.catalog else None
+    run_stage1_survey(keep_raw=args.keep_raw, top_k_per_cadence=args.top_k,
+                      cadences=cads, report_name=args.report_name)
