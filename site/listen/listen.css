@@ -77,12 +77,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px) 40px
 /* ---------------------------------------------------------------- hero */
 .hero { padding: clamp(40px, 8vh, 96px) 0 24px; max-width: 980px; }
 .eyebrow { font: 500 11px/1.5 var(--mono); letter-spacing: .32em; text-transform: uppercase; color: var(--brass); margin: 0 0 18px; }
-.hero h1 {
+.hero h1, .hero h2 {
     font-family: var(--serif); font-style: italic; font-weight: 380;
     font-size: clamp(40px, 7.4vw, 104px); line-height: .98; letter-spacing: -.015em;
     font-variation-settings: 'opsz' 144; margin: 0 0 26px; color: var(--parchment); text-wrap: balance;
 }
-.hero h1 em {
+.hero h1 em, .hero h2 em {
     font-style: italic; color: var(--ember);
     background: linear-gradient(92deg, #ffe3b0 0%, var(--hot) 30%, var(--ember) 75%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;

@@ -53,6 +53,9 @@
     <link rel="stylesheet" href="listen.css">
     <script src="stars.js" defer></script>
     <script src="listen.js" defer></script>
+    <link rel="stylesheet" href="stage.css">
+    <script src="cadence.js" defer></script>
+    <script src="stage.js" defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -60,17 +63,41 @@
 <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="spine" aria-hidden="true"><i></i></div>
 
+<main id="main-content">
+
+    <!-- ============================================================ 00 · the stage -->
+    <section class="cs-stage" id="cs-stage" aria-label="The cadence test, live">
+        <canvas id="cs-cv" tabindex="0" role="img" aria-label="A waterfall of radio noise filling in from the bottom, six scans tall: frequency runs across, time runs up, and the scans alternate between the star and elsewhere. A steady low line runs through all six. A drifting tone appears only in the scans at the star. Under each line, six bars give its measured strength in each scan against a dashed threshold. Press Enter to plant a new tone."></canvas>
+        <div class="cs-scrim" aria-hidden="true"></div>
+        <div class="cs-words">
+            <p class="cs-eye">The Lab &middot; seti-hunter</p>
+            <h1>A signal from a star follows the dish</h1>
+            <p class="cs-door">The telescope looks at a star for five minutes, then away, three times over. Touch the waterfall to plant a tone, then listen: interference hums the whole way through, and the tone goes quiet every time the dish looks away.</p>
+            <div>
+                <div class="cs-rail" id="cs-rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="cs-rail-labels" id="cs-rail-labels" aria-hidden="true"><span>on, then off</span><span>the hum stays</span><span>the tone returns</span><span>it followed</span></div>
+            </div>
+            <p class="cs-why">Why it matters: this is rungs 1 and 2 of the ladder below, the first test every signal the survey flags goes through. The cadence here is simulated, with the tone planted in it.</p>
+            <p class="cs-cap" id="cs-cap" role="status" aria-live="polite">The dish is warming up.</p>
+        </div>
+        <div class="cs-tools">
+            <div class="cs-row" role="group" aria-label="Controls for the cadence">
+                <button type="button" class="cs-btn" id="cs-plant">Plant a new tone</button>
+                <button type="button" class="cs-btn" id="cs-sound" aria-pressed="true">Sound on</button>
+                <button type="button" class="cs-btn" id="cs-pause" aria-pressed="false">Pause</button>
+            </div>
+        </div>
+    </section>
+
 <div class="topbar">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/labs/">&larr; the lab</a> &middot; <a href="/">brokenbranch.dev</a></nav>
     <p class="status" data-slot="status" role="status"><span class="status-dot"></span><span data-slot="status-text">Reading the run&hellip;</span></p>
 </div>
 
-<main id="main-content">
-
     <!-- ============================================================ 01 · hero -->
     <section class="hero" aria-labelledby="h-hero">
         <p class="eyebrow">seti-hunter &middot; a public survey &middot; Green Bank &middot; 1.1&ndash;2.8 GHz</p>
-        <h1 id="h-hero">Listening to <em><span data-slot="star-total">1,133</span> stars</em> for the signals nobody else looked for.</h1>
+        <h2 id="h-hero">Listening to <em><span data-slot="star-total">1,133</span> stars</em> for the signals nobody else looked for</h2>
         <p class="lede">Every star Breakthrough Listen pointed the Green Bank Telescope at for its 2016&ndash;2019 survey, searched again for wide, curving, flickering and comb-shaped radio signals. Everything the search flags goes down the same five-rung ladder in public, and this page shows the reason each one was eliminated.</p>
         <p class="lede lede-2">The expected answer is a limit, not a detection. A survivor becomes a request to look again, never a claim.</p>
         <dl class="stat-strip">
