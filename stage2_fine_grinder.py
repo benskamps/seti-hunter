@@ -6,11 +6,11 @@ Breakthrough Listen files with hundreds of millions of ~2.7 Hz channels without 
 array into RAM.
 
 Architecture:
-1. Streams ON-target and OFF-target files to E:\\seti_staging\\raw.
+1. Streams ON-target and OFF-target files to <staging>/raw (survey/paths.py).
 2. Uses blimpy / h5py hyperslab slicing to read 1,048,576 channels (4,096 tiles of 256 bins) at a time.
 3. Scores every 256-channel tile across all 5 Weirdness axes + single-pair ON/OFF veto.
 4. Maintains a bounded min-heap of the top N weirdest sky-localized anomalies across the entire 15 GB scan.
-5. Renders high-resolution waterfall cutouts and immediately purges the multi-GB raw files from E:\\.
+5. Renders high-resolution waterfall cutouts and immediately purges the multi-GB raw files from the staging raw dir.
 """
 
 import os
@@ -286,14 +286,14 @@ def grind_fine_cadence(
             for p in downloaded:
                 if p and os.path.exists(p):
                     os.remove(p)
-                    print(f"  [PURGED FINE-RES RAW] {os.path.basename(p)} deleted from E:\\seti_staging\\raw")
+                    print(f"  [PURGED FINE-RES RAW] {os.path.basename(p)} deleted from the staging raw dir")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Stage 2 Fine-Resolution Out-of-Core SETI Grinder")
     parser.add_argument("--target-idx", type=int, default=3, help="Index in STAGE2_FINE_RES_QUEUE (default 3 = TRAPPIST-1 768MB fine-res)")
     parser.add_argument("--max-slabs", type=int, default=8, help="Max 1M-channel slabs to grind per file")
-    parser.add_argument("--keep-raw", action="store_true", help="Keep raw files on E:")
+    parser.add_argument("--keep-raw", action="store_true", help="Keep raw files in the staging raw dir")
     args = parser.parse_args()
     grind_fine_cadence(
         STAGE2_FINE_RES_QUEUE[args.target_idx],
