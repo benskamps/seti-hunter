@@ -1,0 +1,1738 @@
+{
+ "baked_at": "2026-12-11T18:05:14Z",
+ "engine": "stage-1 screen (weirdness engine + ON/OFF cadence test), not the calibrated Plan A ladder",
+ "stars": 26,
+ "candidates": 104,
+ "streamed_gb": 33.9,
+ "channels": 8272896,
+ "verdict_totals": {
+  "ONE-OFF": 44,
+  "NOT-RECOVERED": 29,
+  "UNTESTED": 4,
+  "RFI": 23,
+  "PARTIAL": 4
+ },
+ "held_for_review": 0,
+ "verdict_meaning": {
+  "PASSES": "on in every ON scan, absent from every OFF: held for review",
+  "PARTIAL": "in some ON scans but not all, and no OFF: fades in and out, so not a steady beacon",
+  "ONE-OFF": "seen in one ON scan only, never again: a transient, not a beacon",
+  "INCOMPLETE": "the cadence was missing scans, so the test couldn't finish",
+  "NOT-RECOVERED": "the follow-up couldn't find it again in the ON scans",
+  "RFI": "also present when the telescope looked away: local interference",
+  "UNTESTED": "no OFF scans in this cadence, so it can't be tested"
+ },
+ "benchmarks": [
+  {
+   "report": "survey_report.json",
+   "generated_at": "2026-12-09T20:52:01Z",
+   "synthetic_benchmark": true,
+   "cadence_benchmark": true
+  },
+  {
+   "report": "smattering-2026-12-09.json",
+   "generated_at": "2026-12-09T21:00:26Z",
+   "synthetic_benchmark": true,
+   "cadence_benchmark": true
+  },
+  {
+   "report": "smattering-2026-12-09-b.json",
+   "generated_at": "2026-12-09T22:43:38Z",
+   "synthetic_benchmark": true,
+   "cadence_benchmark": true
+  }
+ ],
+ "rows": [
+  {
+   "id": "tabbys_star_sband",
+   "name": "Tabby's Star (KIC 8462852)",
+   "set": "pilot",
+   "band": "S",
+   "mjd": 57898.259,
+   "scans": 6,
+   "streamed_mb": 1381,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 124,
+   "verdicts": {
+    "ONE-OFF": 4
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2266.8051,
+     "drift_hz_s": -47.92,
+     "weirdness": 90.6,
+     "fig": "screen/figures/tabbys_star_sband_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2280.7211,
+     "drift_hz_s": -47.92,
+     "weirdness": 82.9,
+     "fig": "screen/figures/tabbys_star_sband_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-47.92 Hz/s)",
+     "freq_mhz": 2263.8754,
+     "drift_hz_s": -47.92,
+     "weirdness": 41.9,
+     "fig": "screen/figures/tabbys_star_sband_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF, drift refined -10 -> -14 bins",
+     "kind": "Drifting Narrowband Technosignature Candidate (-95.85 Hz/s)",
+     "freq_mhz": 2218.3165,
+     "drift_hz_s": -95.85,
+     "weirdness": 10.2,
+     "fig": "screen/figures/tabbys_star_sband_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "oumuamua_interstellar",
+   "name": "1I/'Oumuamua (Interstellar Visitor)",
+   "set": "pilot",
+   "band": "S",
+   "mjd": 58100.912,
+   "scans": 6,
+   "streamed_mb": 1381,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 234,
+   "verdicts": {
+    "ONE-OFF": 2,
+    "NOT-RECOVERED": 2
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2433.0334,
+     "drift_hz_s": -67.09,
+     "weirdness": 37.7,
+     "fig": "screen/figures/oumuamua_interstellar_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF, drift refined -10 -> -17 bins",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2490.3854,
+     "drift_hz_s": -95.85,
+     "weirdness": 19.1,
+     "fig": "screen/figures/oumuamua_interstellar_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2488.6173,
+     "drift_hz_s": 0.0,
+     "weirdness": 18.9,
+     "fig": "screen/figures/oumuamua_interstellar_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2415.1119,
+     "drift_hz_s": -67.09,
+     "weirdness": 15.1,
+     "fig": "screen/figures/oumuamua_interstellar_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "trappist1_exoplanets",
+   "name": "TRAPPIST-1 (7-Planet Resonant System)",
+   "set": "pilot",
+   "band": "S",
+   "mjd": 57807.876,
+   "scans": 4,
+   "streamed_mb": 55,
+   "channels": 65536,
+   "rfi_vetoed_tiles": 104,
+   "verdicts": {
+    "NOT-RECOVERED": 4
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/2 ON, 0/2 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2235.9939,
+     "drift_hz_s": 444.09,
+     "weirdness": 5.3,
+     "fig": "screen/figures/trappist1_exoplanets_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/2 ON, 0/2 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2142.3125,
+     "drift_hz_s": 197.37,
+     "weirdness": 3.9,
+     "fig": "screen/figures/trappist1_exoplanets_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/2 ON, 0/2 OFF, drift refined +10 -> +11 bins",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2216.2442,
+     "drift_hz_s": 493.43,
+     "weirdness": 3.8,
+     "fig": "screen/figures/trappist1_exoplanets_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/2 ON, 0/2 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2171.3805,
+     "drift_hz_s": -394.75,
+     "weirdness": 3.7,
+     "fig": "screen/figures/trappist1_exoplanets_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "galactic_center_sgrb2",
+   "name": "Galactic Center (Sagittarius B2)",
+   "set": "pilot",
+   "band": "S",
+   "mjd": 58331.143,
+   "scans": 2,
+   "streamed_mb": 507,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 0,
+   "verdicts": {
+    "UNTESTED": 4
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "UNTESTED",
+     "detail": "in 2/2 ON, 0/0 OFF (no OFF scan in this cadence)",
+     "kind": "Structured Multi-Carrier / Sideband Complex",
+     "freq_mhz": 2193.5629,
+     "drift_hz_s": 49.34,
+     "weirdness": 132.6,
+     "fig": "screen/figures/galactic_center_sgrb2_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "UNTESTED",
+     "detail": "in 2/2 ON, 0/0 OFF (no OFF scan in this cadence)",
+     "kind": "Structured Multi-Carrier / Sideband Complex",
+     "freq_mhz": 2188.4388,
+     "drift_hz_s": 0.0,
+     "weirdness": 103.4,
+     "fig": "screen/figures/galactic_center_sgrb2_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "UNTESTED",
+     "detail": "in 2/2 ON, 0/0 OFF (no OFF scan in this cadence)",
+     "kind": "Structured Multi-Carrier / Sideband Complex",
+     "freq_mhz": 2190.6218,
+     "drift_hz_s": 0.0,
+     "weirdness": 72.4,
+     "fig": "screen/figures/galactic_center_sgrb2_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "UNTESTED",
+     "detail": "in 2/2 ON, 0/0 OFF (no OFF scan in this cadence)",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2430.9849,
+     "drift_hz_s": 0.0,
+     "weirdness": 61.2,
+     "fig": "screen/figures/galactic_center_sgrb2_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "nearby_exoplanet_hosts",
+   "name": "Epsilon Eridani (GJ 144)",
+   "set": "pilot",
+   "band": "S",
+   "mjd": 57635.405,
+   "scans": 6,
+   "streamed_mb": 1509,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 154,
+   "verdicts": {
+    "NOT-RECOVERED": 1,
+    "RFI": 3
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2416.7599,
+     "drift_hz_s": 0.0,
+     "weirdness": 8.2,
+     "fig": "screen/figures/nearby_exoplanet_hosts_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 2195.4998,
+     "drift_hz_s": 0.0,
+     "weirdness": 6.3,
+     "fig": "screen/figures/nearby_exoplanet_hosts_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 1/3 ON, 1/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-29.39 Hz/s)",
+     "freq_mhz": 2231.5058,
+     "drift_hz_s": -29.39,
+     "weirdness": 4.7,
+     "fig": "screen/figures/nearby_exoplanet_hosts_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "RFI",
+     "detail": "in 2/3 ON, 1/3 OFF",
+     "kind": "Narrowband Sky-Localized Anomaly",
+     "freq_mhz": 2189.2599,
+     "drift_hz_s": 0.0,
+     "weirdness": 4.1,
+     "fig": "screen/figures/nearby_exoplanet_hosts_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "kepler_transit_pair",
+   "name": "Kepler-992b vs. Kepler-738b (L-Band Water Hole 1.475 GHz)",
+   "set": "pilot",
+   "band": "L",
+   "mjd": 58202.498,
+   "scans": 4,
+   "streamed_mb": 935,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 327,
+   "verdicts": {
+    "ONE-OFF": 3,
+    "RFI": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/2 ON, 0/2 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (+38.34 Hz/s)",
+     "freq_mhz": 1617.8827,
+     "drift_hz_s": 38.34,
+     "weirdness": 17.6,
+     "fig": "screen/figures/kepler_transit_pair_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/2 ON, 0/2 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1082.9973,
+     "drift_hz_s": -9.59,
+     "weirdness": 6.0,
+     "fig": "screen/figures/kepler_transit_pair_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/2 ON, 0/2 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1060.9903,
+     "drift_hz_s": 0.0,
+     "weirdness": 5.8,
+     "fig": "screen/figures/kepler_transit_pair_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "RFI",
+     "detail": "in 1/2 ON, 1/2 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1048.9998,
+     "drift_hz_s": 0.0,
+     "weirdness": 4.6,
+     "fig": "screen/figures/kepler_transit_pair_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip1086_gbt_57803_0008",
+   "name": "HIP1086 (GBT, MJD 57803)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57803.836,
+   "scans": 6,
+   "streamed_mb": 1394,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 391,
+   "verdicts": {
+    "ONE-OFF": 3,
+    "PARTIAL": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1381.7911,
+     "drift_hz_s": 0.0,
+     "weirdness": 17.2,
+     "fig": "screen/figures/hip1086_gbt_57803_0008_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1843.1168,
+     "drift_hz_s": 19.17,
+     "weirdness": 12.8,
+     "fig": "screen/figures/hip1086_gbt_57803_0008_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-19.17 Hz/s)",
+     "freq_mhz": 1749.3668,
+     "drift_hz_s": -19.17,
+     "weirdness": 9.1,
+     "fig": "screen/figures/hip1086_gbt_57803_0008_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "PARTIAL",
+     "detail": "in 2/3 ON, 0/3 OFF",
+     "kind": "Narrowband Sky-Localized Anomaly",
+     "freq_mhz": 1546.1626,
+     "drift_hz_s": 9.59,
+     "weirdness": 6.9,
+     "fig": "screen/figures/hip1086_gbt_57803_0008_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip112190_gbt_57515_0011",
+   "name": "HIP112190 (GBT, MJD 57515)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57515.653,
+   "scans": 6,
+   "streamed_mb": 1386,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 393,
+   "verdicts": {
+    "RFI": 2,
+    "ONE-OFF": 2
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1553.2837,
+     "drift_hz_s": 0.0,
+     "weirdness": 5.2,
+     "fig": "screen/figures/hip112190_gbt_57515_0011_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1699.3389,
+     "drift_hz_s": -97.98,
+     "weirdness": 3.5,
+     "fig": "screen/figures/hip112190_gbt_57515_0011_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1555.5153,
+     "drift_hz_s": 0.0,
+     "weirdness": 1.9,
+     "fig": "screen/figures/hip112190_gbt_57515_0011_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF, drift refined +10 -> +15 bins",
+     "kind": "Drifting Narrowband Technosignature Candidate (+97.98 Hz/s)",
+     "freq_mhz": 1064.9786,
+     "drift_hz_s": 97.98,
+     "weirdness": 1.6,
+     "fig": "screen/figures/hip112190_gbt_57515_0011_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip114456_gbt_57540_0015",
+   "name": "HIP114456 (GBT, MJD 57540)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57540.567,
+   "scans": 6,
+   "streamed_mb": 1385,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 304,
+   "verdicts": {
+    "NOT-RECOVERED": 2,
+    "RFI": 2
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-78.38 Hz/s)",
+     "freq_mhz": 1616.5409,
+     "drift_hz_s": -78.38,
+     "weirdness": 4.3,
+     "fig": "screen/figures/hip114456_gbt_57540_0015_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1699.9998,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.9,
+     "fig": "screen/figures/hip114456_gbt_57540_0015_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 2/3 ON, 2/3 OFF",
+     "kind": "Structured Multi-Carrier / Sideband Complex",
+     "freq_mhz": 1106.0028,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.0,
+     "fig": "screen/figures/hip114456_gbt_57540_0015_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF, drift refined -10 -> -12 bins",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1230.5288,
+     "drift_hz_s": -97.98,
+     "weirdness": 3.0,
+     "fig": "screen/figures/hip114456_gbt_57540_0015_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip114570_gbt_57540_0021",
+   "name": "HIP114570 (GBT, MJD 57540)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57540.592,
+   "scans": 6,
+   "streamed_mb": 1385,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 315,
+   "verdicts": {
+    "ONE-OFF": 3,
+    "NOT-RECOVERED": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (+39.19 Hz/s)",
+     "freq_mhz": 1735.631,
+     "drift_hz_s": 39.19,
+     "weirdness": 25.0,
+     "fig": "screen/figures/hip114570_gbt_57540_0021_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1870.9688,
+     "drift_hz_s": 29.39,
+     "weirdness": 23.2,
+     "fig": "screen/figures/hip114570_gbt_57540_0021_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Structured Multi-Carrier / Sideband Complex",
+     "freq_mhz": 1657.0101,
+     "drift_hz_s": 9.8,
+     "weirdness": 14.3,
+     "fig": "screen/figures/hip114570_gbt_57540_0021_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (+88.18 Hz/s)",
+     "freq_mhz": 1616.9643,
+     "drift_hz_s": 88.18,
+     "weirdness": 12.2,
+     "fig": "screen/figures/hip114570_gbt_57540_0021_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip116106_gbt_57516_0003",
+   "name": "HIP116106 (GBT, MJD 57516)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57516.583,
+   "scans": 6,
+   "streamed_mb": 1392,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 333,
+   "verdicts": {
+    "ONE-OFF": 1,
+    "NOT-RECOVERED": 1,
+    "RFI": 2
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-68.58 Hz/s)",
+     "freq_mhz": 1647.5916,
+     "drift_hz_s": -68.58,
+     "weirdness": 40.1,
+     "fig": "screen/figures/hip116106_gbt_57516_0003_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Non-Linear Chirp / Accelerated Ridge",
+     "freq_mhz": 1380.9471,
+     "drift_hz_s": 0.0,
+     "weirdness": 5.6,
+     "fig": "screen/figures/hip116106_gbt_57516_0003_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1550.2024,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.5,
+     "fig": "screen/figures/hip116106_gbt_57516_0003_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 1/3 OFF",
+     "kind": "Narrowband Sky-Localized Anomaly",
+     "freq_mhz": 1384.2258,
+     "drift_hz_s": 0.0,
+     "weirdness": 2.8,
+     "fig": "screen/figures/hip116106_gbt_57516_0003_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip116416_gbt_57825_0051",
+   "name": "HIP116416 (GBT, MJD 57825)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57825.72,
+   "scans": 6,
+   "streamed_mb": 1544,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 103,
+   "verdicts": {
+    "NOT-RECOVERED": 3,
+    "ONE-OFF": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1939.8216,
+     "drift_hz_s": -57.51,
+     "weirdness": 11.0,
+     "fig": "screen/figures/hip116416_gbt_57825_0051_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-86.26 Hz/s)",
+     "freq_mhz": 2287.4388,
+     "drift_hz_s": -86.26,
+     "weirdness": 9.6,
+     "fig": "screen/figures/hip116416_gbt_57825_0051_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1945.9442,
+     "drift_hz_s": 67.09,
+     "weirdness": 8.9,
+     "fig": "screen/figures/hip116416_gbt_57825_0051_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2434.8043,
+     "drift_hz_s": 9.59,
+     "weirdness": 7.1,
+     "fig": "screen/figures/hip116416_gbt_57825_0051_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip117795_gbt_57752_0015",
+   "name": "HIP117795 (GBT, MJD 57752)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57752.884,
+   "scans": 6,
+   "streamed_mb": 1378,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 285,
+   "verdicts": {
+    "NOT-RECOVERED": 1,
+    "ONE-OFF": 1,
+    "RFI": 2
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1617.0931,
+     "drift_hz_s": -48.98,
+     "weirdness": 6.8,
+     "fig": "screen/figures/hip117795_gbt_57752_0015_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF, drift refined -10 -> -22 bins",
+     "kind": "Non-Linear Chirp / Accelerated Ridge",
+     "freq_mhz": 1143.9514,
+     "drift_hz_s": -97.96,
+     "weirdness": 4.4,
+     "fig": "screen/figures/hip117795_gbt_57752_0015_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 2/3 ON, 1/3 OFF",
+     "kind": "Non-Linear Chirp / Accelerated Ridge",
+     "freq_mhz": 1105.9055,
+     "drift_hz_s": 0.0,
+     "weirdness": 4.1,
+     "fig": "screen/figures/hip117795_gbt_57752_0015_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "RFI",
+     "detail": "in 0/3 ON, 1/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1074.9865,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.7,
+     "fig": "screen/figures/hip117795_gbt_57752_0015_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip118212_gbt_57752_0021",
+   "name": "HIP118212 (GBT, MJD 57752)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57752.909,
+   "scans": 6,
+   "streamed_mb": 1382,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 289,
+   "verdicts": {
+    "ONE-OFF": 4
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1615.7742,
+     "drift_hz_s": -68.57,
+     "weirdness": 30.8,
+     "fig": "screen/figures/hip118212_gbt_57752_0021_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1642.0097,
+     "drift_hz_s": 0.0,
+     "weirdness": 9.6,
+     "fig": "screen/figures/hip118212_gbt_57752_0021_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Non-Linear Chirp / Accelerated Ridge",
+     "freq_mhz": 1111.0039,
+     "drift_hz_s": -88.17,
+     "weirdness": 4.7,
+     "fig": "screen/figures/hip118212_gbt_57752_0021_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Structured Multi-Carrier / Sideband Complex",
+     "freq_mhz": 1105.9113,
+     "drift_hz_s": 0.0,
+     "weirdness": 4.5,
+     "fig": "screen/figures/hip118212_gbt_57752_0021_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip12158_gbt_57817_0026",
+   "name": "HIP12158 (GBT, MJD 57817)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57817.88,
+   "scans": 6,
+   "streamed_mb": 1544,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 214,
+   "verdicts": {
+    "ONE-OFF": 4
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2425.0111,
+     "drift_hz_s": 0.0,
+     "weirdness": 9.6,
+     "fig": "screen/figures/hip12158_gbt_57817_0026_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2422.0242,
+     "drift_hz_s": -38.34,
+     "weirdness": 8.3,
+     "fig": "screen/figures/hip12158_gbt_57817_0026_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2402.984,
+     "drift_hz_s": 9.59,
+     "weirdness": 8.2,
+     "fig": "screen/figures/hip12158_gbt_57817_0026_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (+76.68 Hz/s)",
+     "freq_mhz": 2101.807,
+     "drift_hz_s": 76.68,
+     "weirdness": 7.4,
+     "fig": "screen/figures/hip12158_gbt_57817_0026_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip15638_gbt_57750_0003",
+   "name": "HIP15638 (GBT, MJD 57750)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57750.101,
+   "scans": 6,
+   "streamed_mb": 1360,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 283,
+   "verdicts": {
+    "ONE-OFF": 2,
+    "NOT-RECOVERED": 2
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1648.3727,
+     "drift_hz_s": 0.0,
+     "weirdness": 20.5,
+     "fig": "screen/figures/hip15638_gbt_57750_0003_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (+29.39 Hz/s)",
+     "freq_mhz": 1642.0412,
+     "drift_hz_s": 29.39,
+     "weirdness": 10.2,
+     "fig": "screen/figures/hip15638_gbt_57750_0003_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1141.0131,
+     "drift_hz_s": 29.39,
+     "weirdness": 8.6,
+     "fig": "screen/figures/hip15638_gbt_57750_0003_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1299.2477,
+     "drift_hz_s": 78.37,
+     "weirdness": 6.7,
+     "fig": "screen/figures/hip15638_gbt_57750_0003_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip25110_gbt_57526_0004",
+   "name": "HIP25110 (GBT, MJD 57526)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57526.757,
+   "scans": 6,
+   "streamed_mb": 1388,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 301,
+   "verdicts": {
+    "ONE-OFF": 2,
+    "RFI": 1,
+    "NOT-RECOVERED": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1641.2086,
+     "drift_hz_s": 0.0,
+     "weirdness": 57.8,
+     "fig": "screen/figures/hip25110_gbt_57526_0004_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "RFI",
+     "detail": "in 1/3 ON, 2/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1646.6217,
+     "drift_hz_s": 9.8,
+     "weirdness": 17.1,
+     "fig": "screen/figures/hip25110_gbt_57526_0004_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1637.1317,
+     "drift_hz_s": 48.99,
+     "weirdness": 17.0,
+     "fig": "screen/figures/hip25110_gbt_57526_0004_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1617.8684,
+     "drift_hz_s": 58.79,
+     "weirdness": 14.2,
+     "fig": "screen/figures/hip25110_gbt_57526_0004_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip39494_gbt_57817_0014",
+   "name": "HIP39494 (GBT, MJD 57817)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57817.088,
+   "scans": 6,
+   "streamed_mb": 1538,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 149,
+   "verdicts": {
+    "NOT-RECOVERED": 3,
+    "ONE-OFF": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF, drift refined -10 -> -22 bins",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2468.5673,
+     "drift_hz_s": -95.85,
+     "weirdness": 17.8,
+     "fig": "screen/figures/hip39494_gbt_57817_0014_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2204.4605,
+     "drift_hz_s": 38.34,
+     "weirdness": 14.1,
+     "fig": "screen/figures/hip39494_gbt_57817_0014_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2478.1288,
+     "drift_hz_s": 0.0,
+     "weirdness": 13.5,
+     "fig": "screen/figures/hip39494_gbt_57817_0014_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2263.0543,
+     "drift_hz_s": 0.0,
+     "weirdness": 12.4,
+     "fig": "screen/figures/hip39494_gbt_57817_0014_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip43534_gbt_57846_0008",
+   "name": "HIP43534 (GBT, MJD 57846)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57846.974,
+   "scans": 6,
+   "streamed_mb": 1538,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 233,
+   "verdicts": {
+    "ONE-OFF": 1,
+    "RFI": 2,
+    "NOT-RECOVERED": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-19.17 Hz/s)",
+     "freq_mhz": 2285.4733,
+     "drift_hz_s": -19.17,
+     "weirdness": 7.7,
+     "fig": "screen/figures/hip43534_gbt_57846_0008_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 2197.1735,
+     "drift_hz_s": 9.59,
+     "weirdness": 5.3,
+     "fig": "screen/figures/hip43534_gbt_57846_0008_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 0/3 ON, 1/3 OFF, drift refined -10 -> -17 bins",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2242.6867,
+     "drift_hz_s": -95.85,
+     "weirdness": 5.3,
+     "fig": "screen/figures/hip43534_gbt_57846_0008_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (+67.09 Hz/s)",
+     "freq_mhz": 2442.0027,
+     "drift_hz_s": 67.09,
+     "weirdness": 5.1,
+     "fig": "screen/figures/hip43534_gbt_57846_0008_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip59504_gbt_57636_0045",
+   "name": "HIP59504 (GBT, MJD 57636)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57636.856,
+   "scans": 6,
+   "streamed_mb": 1365,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 286,
+   "verdicts": {
+    "ONE-OFF": 1,
+    "PARTIAL": 1,
+    "RFI": 1,
+    "NOT-RECOVERED": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1275.9132,
+     "drift_hz_s": 88.17,
+     "weirdness": 6.5,
+     "fig": "screen/figures/hip59504_gbt_57636_0045_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "PARTIAL",
+     "detail": "in 2/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1278.76,
+     "drift_hz_s": 9.8,
+     "weirdness": 6.4,
+     "fig": "screen/figures/hip59504_gbt_57636_0045_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1556.325,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.9,
+     "fig": "screen/figures/hip59504_gbt_57636_0045_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1253.6516,
+     "drift_hz_s": -97.96,
+     "weirdness": 3.7,
+     "fig": "screen/figures/hip59504_gbt_57636_0045_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip68634_gbt_57541_0015",
+   "name": "HIP68634 (GBT, MJD 57541)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57541.196,
+   "scans": 6,
+   "streamed_mb": 1382,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 219,
+   "verdicts": {
+    "RFI": 2,
+    "PARTIAL": 1,
+    "ONE-OFF": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "RFI",
+     "detail": "in 2/3 ON, 1/3 OFF",
+     "kind": "Narrowband Sky-Localized Anomaly",
+     "freq_mhz": 1560.0071,
+     "drift_hz_s": 0.0,
+     "weirdness": 4.7,
+     "fig": "screen/figures/hip68634_gbt_57541_0015_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1543.376,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.2,
+     "fig": "screen/figures/hip68634_gbt_57541_0015_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "PARTIAL",
+     "detail": "in 2/3 ON, 0/3 OFF",
+     "kind": "Narrowband Sky-Localized Anomaly",
+     "freq_mhz": 1217.371,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.1,
+     "fig": "screen/figures/hip68634_gbt_57541_0015_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1046.9971,
+     "drift_hz_s": 29.39,
+     "weirdness": 3.0,
+     "fig": "screen/figures/hip68634_gbt_57541_0015_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip75277_gbt_57523_0021",
+   "name": "HIP75277 (GBT, MJD 57523)",
+   "set": "open-archive sample",
+   "band": "L",
+   "mjd": 57523.333,
+   "scans": 6,
+   "streamed_mb": 1383,
+   "channels": 315392,
+   "rfi_vetoed_tiles": 493,
+   "verdicts": {
+    "RFI": 3,
+    "PARTIAL": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1550.2024,
+     "drift_hz_s": 0.0,
+     "weirdness": 3.5,
+     "fig": "screen/figures/hip75277_gbt_57523_0021_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "PARTIAL",
+     "detail": "in 2/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1546.36,
+     "drift_hz_s": 9.8,
+     "weirdness": 3.3,
+     "fig": "screen/figures/hip75277_gbt_57523_0021_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1553.2837,
+     "drift_hz_s": 0.0,
+     "weirdness": 2.6,
+     "fig": "screen/figures/hip75277_gbt_57523_0021_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 1543.376,
+     "drift_hz_s": 0.0,
+     "weirdness": 2.4,
+     "fig": "screen/figures/hip75277_gbt_57523_0021_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip80628_gbt_57837_0048",
+   "name": "HIP80628 (GBT, MJD 57837)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57837.443,
+   "scans": 6,
+   "streamed_mb": 1544,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 183,
+   "verdicts": {
+    "NOT-RECOVERED": 3,
+    "ONE-OFF": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2220.817,
+     "drift_hz_s": -95.85,
+     "weirdness": 17.2,
+     "fig": "screen/figures/hip80628_gbt_57837_0048_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1908.7852,
+     "drift_hz_s": -19.17,
+     "weirdness": 14.8,
+     "fig": "screen/figures/hip80628_gbt_57837_0048_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-28.75 Hz/s)",
+     "freq_mhz": 2029.8351,
+     "drift_hz_s": -28.75,
+     "weirdness": 10.3,
+     "fig": "screen/figures/hip80628_gbt_57837_0048_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Non-Linear Chirp / Accelerated Ridge",
+     "freq_mhz": 2149.5604,
+     "drift_hz_s": -9.59,
+     "weirdness": 8.2,
+     "fig": "screen/figures/hip80628_gbt_57837_0048_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip82389_gbt_57860_0044",
+   "name": "HIP82389 (GBT, MJD 57860)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57860.343,
+   "scans": 6,
+   "streamed_mb": 1548,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 144,
+   "verdicts": {
+    "NOT-RECOVERED": 2,
+    "RFI": 2
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (+76.68 Hz/s)",
+     "freq_mhz": 2449.7532,
+     "drift_hz_s": 76.68,
+     "weirdness": 9.9,
+     "fig": "screen/figures/hip82389_gbt_57860_0044_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2414.6999,
+     "drift_hz_s": -67.09,
+     "weirdness": 5.6,
+     "fig": "screen/figures/hip82389_gbt_57860_0044_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 3/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 2193.5629,
+     "drift_hz_s": -19.17,
+     "weirdness": 4.4,
+     "fig": "screen/figures/hip82389_gbt_57860_0044_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "RFI",
+     "detail": "in 3/3 ON, 2/3 OFF",
+     "kind": "Terrestrial / Satellite RFI (Present in OFF)",
+     "freq_mhz": 2197.1706,
+     "drift_hz_s": 47.92,
+     "weirdness": 4.2,
+     "fig": "screen/figures/hip82389_gbt_57860_0044_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip84012_gbt_57871_0009",
+   "name": "HIP84012 (GBT, MJD 57871)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57871.424,
+   "scans": 6,
+   "streamed_mb": 1546,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 155,
+   "verdicts": {
+    "ONE-OFF": 3,
+    "NOT-RECOVERED": 1
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-38.34 Hz/s)",
+     "freq_mhz": 2454.7028,
+     "drift_hz_s": -38.34,
+     "weirdness": 19.1,
+     "fig": "screen/figures/hip84012_gbt_57871_0009_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "NOT-RECOVERED",
+     "detail": "in 0/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1903.2005,
+     "drift_hz_s": 28.75,
+     "weirdness": 14.0,
+     "fig": "screen/figures/hip84012_gbt_57871_0009_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Drifting Narrowband Technosignature Candidate (-67.09 Hz/s)",
+     "freq_mhz": 2237.9631,
+     "drift_hz_s": -67.09,
+     "weirdness": 8.9,
+     "fig": "screen/figures/hip84012_gbt_57871_0009_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 1965.6309,
+     "drift_hz_s": 19.17,
+     "weirdness": 8.6,
+     "fig": "screen/figures/hip84012_gbt_57871_0009_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  },
+  {
+   "id": "hip96183_gbt_57867_0008",
+   "name": "HIP96183 (GBT, MJD 57867)",
+   "set": "open-archive sample",
+   "band": "S",
+   "mjd": 57867.425,
+   "scans": 6,
+   "streamed_mb": 1540,
+   "channels": 351232,
+   "rfi_vetoed_tiles": 1007,
+   "verdicts": {
+    "ONE-OFF": 4
+   },
+   "candidates": [
+    {
+     "rank": 1,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2329.9765,
+     "drift_hz_s": 38.34,
+     "weirdness": 29.9,
+     "fig": "screen/figures/hip96183_gbt_57867_0008_r01.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 2,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2322.5578,
+     "drift_hz_s": 47.92,
+     "weirdness": 20.9,
+     "fig": "screen/figures/hip96183_gbt_57867_0008_r02.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 3,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF, drift refined -10 -> -38 bins",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2319.9228,
+     "drift_hz_s": -95.85,
+     "weirdness": 20.6,
+     "fig": "screen/figures/hip96183_gbt_57867_0008_r03.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    },
+    {
+     "rank": 4,
+     "verdict": "ONE-OFF",
+     "detail": "in 1/3 ON, 0/3 OFF",
+     "kind": "Pulsed / Transient Narrowband Burst",
+     "freq_mhz": 2325.2272,
+     "drift_hz_s": 0.0,
+     "weirdness": 20.3,
+     "fig": "screen/figures/hip96183_gbt_57867_0008_r04.webp",
+     "fig_w": 900,
+     "fig_h": 280
+    }
+   ]
+  }
+ ]
+}
