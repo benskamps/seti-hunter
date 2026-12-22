@@ -1,0 +1,16 @@
+# Runtime + test dependencies for main (CPU only; nothing here needs a GPU).
+# Written during the Linux port (2026-11-30) from the imports on main, not
+# from the Windows venv, which was never frozen. Plan A's own pinned file
+# (Task 1 step 1, adds setigen) supersedes this when that branch lands.
+numpy
+scipy
+scikit-learn
+h5py
+hdf5plugin
+blimpy
+setuptools<81  # blimpy imports pkg_resources, removed from setuptools 81+
+matplotlib
+pillow
+requests
+PyYAML
+pytest
