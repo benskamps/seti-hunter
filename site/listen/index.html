@@ -56,6 +56,8 @@
     <link rel="stylesheet" href="stage.css">
     <script src="cadence.js" defer></script>
     <script src="stage.js" defer></script>
+    <link rel="stylesheet" href="screen.css">
+    <script src="screen.js" defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -231,7 +233,7 @@
         <p class="wall-badge"><span class="badge" data-slot="badge-wall">&hellip;</span></p>
         <div class="wall" data-slot="wall"></div>
         <p class="wall-more"><button type="button" class="btn" data-action="more" hidden>Show more</button></p>
-        <p class="caption">Figures update once a day; numbers every ~15 minutes, so the Wall and the Ledger trail the Funnel by about a day. The Wall shows the weirdest signals that have cutouts; type a starThe Wall shows the weirdest few hundred; type a star&rsquo;s full name to load its whole list.rsquo;s full name to load its whole list. A star&rsquo;s list appears once nothing of it waits on rung 5, and every star&rsquo;s once the run ends.</p>
+        <p class="caption">Figures update once a day; numbers every ~15 minutes, so the Wall and the Ledger trail the Funnel by about a day. The Wall shows the weirdest signals that have cutouts; type a star&rsquo;s full name to load its whole list. A star&rsquo;s list appears once nothing of it waits on rung 5, and every star&rsquo;s once the run ends.</p>
     </section>
 
     <!-- ============================================================ 08 · heartbeat -->
@@ -270,10 +272,22 @@
         </div>
     </section>
 
+    <!-- ============================================================ 08b · screened so far -->
+    <section class="sec" id="screened" aria-labelledby="h-screened">
+        <header class="sec-head">
+            <p class="sec-num">07</p>
+            <h2 id="h-screened">Screened so far</h2>
+            <p class="blurb">Before the full run, a first pass over real cadences from the open archive: the pilot stars plus a random handful of the nearby stars Green Bank watched. Each star&rsquo;s six scans were streamed, searched for anything strange, followed up across every ON and OFF look, and then deleted. Open a star to see what caught the detector&rsquo;s eye and why each one was let go.</p>
+        </header>
+        <p class="wall-badge"><span class="badge" data-mode="measured">measured</span> <span class="glass-hint" data-slot="screen-baked"></span></p>
+        <div data-slot="screen"><p class="caption">Loading the screen results&hellip;</p></div>
+        <p class="caption">This pass uses the first-stage detector and the ON/OFF cadence test, without the calibrated upper limits of the full run, so it can say &ldquo;this one is explained&rdquo; but not &ldquo;nothing fainter was there.&rdquo; A signal that is in every ON look and no OFF look would be held for review here, and its frequency kept off the page until it has been checked.</p>
+    </section>
+
     <!-- ============================================================ 09 · boundary -->
     <section class="sec" id="boundary" aria-labelledby="h-boundary">
         <header class="sec-head">
-            <p class="sec-num">07</p>
+            <p class="sec-num">08</p>
             <h2 id="h-boundary">Where the claims stop</h2>
         </header>
         <div class="boundary">
